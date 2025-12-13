@@ -1,4 +1,4 @@
-package com.iadel.qanoonybot.ui.theme
+package com.iadel.qanoonybot.presentation
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
