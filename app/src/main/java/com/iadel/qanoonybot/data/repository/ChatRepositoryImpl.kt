@@ -2,9 +2,7 @@ package com.iadel.qanoonybot.data.repository
 
 import com.iadel.qanoonybot.data.local.MessageDao
 import com.iadel.qanoonybot.data.local.toDomain
-import com.iadel.qanoonybot.data.local.toEntity
 import com.iadel.qanoonybot.domain.model.Message
-import com.iadel.qanoonybot.domain.model.Resource
 import com.iadel.qanoonybot.domain.repository.ChatRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
