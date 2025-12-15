@@ -5,12 +5,10 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.datetime.LocalDateTime
 import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalUuidApi::class)
 @Entity(tableName = "messages")
 data class MessageEntity(
-    @PrimaryKey val id: Uuid,
+    @PrimaryKey val id: String,
     @ColumnInfo(name = "content")
     val content: String,
     @ColumnInfo(name = "is_question")
@@ -23,7 +21,7 @@ data class MessageEntity(
 
 @OptIn(ExperimentalUuidApi::class)
 data class ResourceEntity(
-    val id: Uuid,
+    val id: String,
     val title: String,
     val description: String
 )
