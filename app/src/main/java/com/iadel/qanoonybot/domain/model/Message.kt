@@ -12,10 +12,3 @@ data class Message(
     val resources: List<Resource>,
     val time: LocalDateTime
 )
-
-@OptIn(ExperimentalUuidApi::class)
-data class Resource(
-    val id: Uuid,
-    val title: String,
-    val description: String
-)
