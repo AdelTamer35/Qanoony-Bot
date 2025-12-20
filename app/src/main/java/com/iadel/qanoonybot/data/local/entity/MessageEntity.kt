@@ -1,10 +1,9 @@
-package com.iadel.qanoonybot.data.local
+package com.iadel.qanoonybot.data.local.entity
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.datetime.LocalDateTime
-import kotlin.uuid.ExperimentalUuidApi
 
 @Entity(tableName = "messages")
 data class MessageEntity(
@@ -19,9 +18,16 @@ data class MessageEntity(
     val time: LocalDateTime
 )
 
-@OptIn(ExperimentalUuidApi::class)
 data class ResourceEntity(
     val id: String,
     val title: String,
-    val description: String
+    val content: String,
+    val type: String,
+    val relatedResources: List<RelatedResourcesEntity>
+)
+
+data class RelatedResourcesEntity(
+    val id: String,
+    val title: String,
+    val type: String
 )
