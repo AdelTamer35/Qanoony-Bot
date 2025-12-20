@@ -6,6 +6,8 @@ import com.iadel.qanoonybot.domain.model.Message
 import com.iadel.qanoonybot.domain.repository.ChatRepository
 import com.iadel.qanoonybot.presentation.base.BaseViewModel
 import com.iadel.qanoonybot.presentation.base.ErrorState
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
 
 class ChatViewModel(
     private val chatRepository: ChatRepository
@@ -43,6 +45,11 @@ class ChatViewModel(
             onSuccess = { updateState { it.copy(messages = emptyList()) } },
             onError = ::onError
         )
+    }
+
+    @OptIn(ExperimentalUuidApi::class)
+    override fun onResourceClicked(resourceId: Uuid) {
+        emitEffect(ChatEffect.NavigateToResourceDetails(resourceId))
     }
 
     private fun onCollectMessagesSuccess(messages: List<Message>) {
