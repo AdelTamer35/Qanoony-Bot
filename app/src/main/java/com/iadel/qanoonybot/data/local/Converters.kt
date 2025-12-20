@@ -3,20 +3,13 @@ package com.iadel.qanoonybot.data.local
 import androidx.room.TypeConverter
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.iadel.qanoonybot.data.local.entity.RelatedResourcesEntity
+import com.iadel.qanoonybot.data.local.entity.ResourceEntity
 import kotlinx.datetime.LocalDateTime
-import kotlin.uuid.ExperimentalUuidApi
-import kotlin.uuid.Uuid
 
-@OptIn(ExperimentalUuidApi::class)
 class Converters {
 
     private val gson = Gson()
-
-    @TypeConverter
-    fun fromUuid(uuid: Uuid): String = uuid.toString()
-
-    @TypeConverter
-    fun toUuid(uuidString: String): Uuid = Uuid.parse(uuidString)
 
     @TypeConverter
     fun fromLocalDateTime(dateTime: LocalDateTime): String = dateTime.toString()
@@ -27,12 +20,27 @@ class Converters {
 
     @TypeConverter
     fun fromResourceList(resources: List<ResourceEntity>): String {
-        return gson.toJson(resources)
+        val type = object : TypeToken<List<ResourceEntity>>() {}.type
+        return gson.toJson(resources, type)
     }
 
     @TypeConverter
-    fun toResourceList(resourcesJson: String): List<ResourceEntity> {
+    fun toResourceList(json: String): List<ResourceEntity> {
+        if (json.isBlank()) return emptyList()
         val type = object : TypeToken<List<ResourceEntity>>() {}.type
-        return gson.fromJson(resourcesJson, type)
+        return gson.fromJson(json, type)
+    }
+
+    @TypeConverter
+    fun fromRelatedResourceList(list: List<RelatedResourcesEntity>): String {
+        val type = object : TypeToken<List<RelatedResourcesEntity>>() {}.type
+        return gson.toJson(list, type)
+    }
+
+    @TypeConverter
+    fun toRelatedResourceList(json: String): List<RelatedResourcesEntity> {
+        if (json.isBlank()) return emptyList()
+        val type = object : TypeToken<List<RelatedResourcesEntity>>() {}.type
+        return gson.fromJson(json, type)
     }
 }
