@@ -29,7 +29,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import com.iadel.qanoonybot.R
@@ -91,8 +90,8 @@ fun ChatInputBar(
                     focusedContainerColor = Color.White,
                     unfocusedContainerColor = Color.White,
 
-                    focusedIndicatorColor = Color.Transparent,   // ✅ remove underline
-                    unfocusedIndicatorColor = Color.Transparent, // ✅ remove underline
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
                     disabledIndicatorColor = Color.Transparent,
                     errorIndicatorColor = Color.Transparent,
 
@@ -128,18 +127,4 @@ fun ChatInputBar(
             }
         }
     }
-}
-
-
-@Composable
-@Preview
-fun ChatInputBarPreview() {
-    var userInput = ""
-    ChatInputBar(
-        userInput = userInput,
-        onTextChange = {
-            userInput = it
-        },
-        onSendButtonClick = {}
-    )
 }
