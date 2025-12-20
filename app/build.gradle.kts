@@ -76,4 +76,7 @@ dependencies {
 
     // Gson
     implementation(libs.gson)
+
+    // Navigation
+    implementation(libs.androidx.navigation.compose)
 }

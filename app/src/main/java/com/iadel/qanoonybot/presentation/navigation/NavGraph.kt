@@ -5,8 +5,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.iadel.qanoonybot.ResourceDetailsPlaceholder
 import com.iadel.qanoonybot.presentation.screen.chat.ChatScreen
+import com.iadel.qanoonybot.presentation.screen.rescourceDetails.ResourceDetailsPlaceholder
 
 @Composable
 fun NavGraph() {
@@ -24,6 +24,7 @@ fun NavGraph() {
                 }
             )
         }
+
         composable<Routes.ResourceDetails> { backStackEntry ->
             val args = backStackEntry.toRoute<Routes.ResourceDetails>()
 
